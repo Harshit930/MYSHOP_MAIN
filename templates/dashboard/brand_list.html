@@ -1,0 +1,27 @@
+{% extends "dashboard/_dash_layout.html" %}
+{% block title %}Brands — Dashboard{% endblock %}
+{% block dash_content %}
+{% include "dashboard/_list_header.html" with title="Brands" new_url="/dashboard/brands/new/" count=brands|length %}
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+  {% for b in brands %}
+    <div class="rounded-2xl bg-white border border-slate-100 overflow-hidden">
+      <div class="aspect-square bg-slate-100">
+        {% if b.image %}<img src="{{ b.image.url }}" class="h-full w-full object-cover">
+        {% else %}<div class="h-full w-full flex items-center justify-center display text-5xl text-slate-300">{{ b.name|slice:":1" }}</div>{% endif %}
+      </div>
+      <div class="p-4">
+        <p class="font-medium">{{ b.name }}</p>
+        <p class="text-xs text-slate-500 mt-0.5">{{ b.products.count }} product{{ b.products.count|pluralize }}</p>
+        <div class="flex justify-between mt-3 text-sm">
+          <a href="{% url 'dash_brand_edit' b.id %}" class="text-brand-600 hover:underline">Edit</a>
+          <form action="{% url 'dash_brand_delete' b.id %}" method="post" onsubmit="return confirm('Delete?')">
+            {% csrf_token %}<button class="text-rose-600 hover:underline">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-span-full rounded-2xl border border-dashed border-slate-200 p-10 text-center text-slate-500">No brands yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

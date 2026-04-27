@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Order #{{ order.id }} — MyShop{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 pt-10">
+  <a href="{% url 'my_orders' %}" class="text-sm text-slate-500 hover:text-brand-600">← All orders</a>
+  <div class="mt-3 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="display text-3xl font-bold">Order #{{ order.id }}</h1>
+      <p class="text-sm text-slate-500 mt-1">Placed {{ order.created_at|date:"M j, Y · H:i" }}</p>
+    </div>
+    <span class="text-xs font-medium px-3 py-1 rounded-full {{ order.status|status_badge }}">{{ order.get_status_display }}</span>
+  </div>
+
+  <div class="mt-8 grid md:grid-cols-3 gap-6">
+    <div class="md:col-span-2 rounded-2xl bg-white border border-slate-100 p-5">
+      <h3 class="font-semibold mb-4">Items</h3>
+      <ul class="divide-y divide-slate-100">
+        {% for it in order.items.all %}
+          <li class="flex items-center gap-4 py-3">
+            <div class="h-16 w-16 rounded-lg bg-slate-100 overflow-hidden flex-shrink-0">
+              {% if it.product.image %}<img src="{{ it.product.image.url }}" class="h-full w-full object-cover">
+              {% else %}<div class="h-full w-full flex items-center justify-center display text-2xl text-slate-300">{{ it.name_snapshot|slice:":1" }}</div>{% endif %}
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium line-clamp-1">{{ it.name_snapshot }}</p>
+              <p class="text-xs text-slate-500 mt-0.5">{{ it.unit_price|inr }} × {{ it.quantity }}</p>
+            </div>
+            <p class="font-semibold">{{ it.line_total|inr }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="border-t border-slate-100 mt-4 pt-4 flex justify-between text-lg font-semibold">
+        <span>Total</span><span>{{ order.total|inr }}</span>
+      </div>
+    </div>
+
+    <aside class="rounded-2xl bg-white border border-slate-100 p-5 h-fit">
+      <h3 class="font-semibold">Shipping to</h3>
+      <p class="mt-3 text-sm text-slate-700">{{ order.full_name }}</p>
+      <p class="text-sm text-slate-500">{{ order.address }}</p>
+      <p class="text-sm text-slate-500">{{ order.city }} {{ order.postal_code }}</p>
+      <p class="text-sm text-slate-500">{{ order.country }}</p>
+      {% if order.phone %}<p class="text-sm text-slate-500 mt-2">{{ order.phone }}</p>{% endif %}
+      <p class="text-sm text-slate-500">{{ order.email }}</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

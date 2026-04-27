@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}About — MyShop{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 pt-16 text-center">
+  <span class="text-xs uppercase tracking-widest text-brand-600 font-semibold">Our story</span>
+  <h1 class="display text-5xl font-bold mt-3">Shopping, the way it should be.</h1>
+  <p class="mt-5 text-slate-600 max-w-2xl mx-auto">
+    MyShop started with a simple idea — make great products easy to find and easier to love. Today we serve thousands of customers across electronics, fashion, grocery and home, with the same care we started with.
+  </p>
+</section>
+
+<section class="max-w-6xl mx-auto px-4 mt-16 grid md:grid-cols-3 gap-6">
+  <div class="rounded-3xl bg-white border border-slate-100 p-8">
+    <div class="h-12 w-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center font-bold text-xl">★</div>
+    <h3 class="mt-4 font-semibold text-lg">Curated quality</h3>
+    <p class="mt-2 text-sm text-slate-600">Every product is hand-picked for quality and value.</p>
+  </div>
+  <div class="rounded-3xl bg-white border border-slate-100 p-8">
+    <div class="h-12 w-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl">⚡</div>
+    <h3 class="mt-4 font-semibold text-lg">Fast &amp; reliable</h3>
+    <p class="mt-2 text-sm text-slate-600">From cart to doorstep in 24–48h across major cities.</p>
+  </div>
+  <div class="rounded-3xl bg-white border border-slate-100 p-8">
+    <div class="h-12 w-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl">♥</div>
+    <h3 class="mt-4 font-semibold text-lg">Always supportive</h3>
+    <p class="mt-2 text-sm text-slate-600">Our team is here every day to help with anything.</p>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-4 mt-16 mb-10 rounded-3xl bg-gradient-to-br from-brand-600 to-rose-500 text-white p-12 text-center">
+  <h2 class="display text-3xl">Join the MyShop community</h2>
+  <p class="mt-3 text-white/85 max-w-md mx-auto">Sign up to track orders, save favourites and unlock member-only deals.</p>
+  <a href="{% url 'signup' %}" class="mt-6 inline-block rounded-full bg-white text-brand-700 px-6 py-3 text-sm font-medium hover:bg-rose-100">Create your account</a>
+</section>
+{% endblock %}

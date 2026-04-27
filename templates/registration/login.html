@@ -1,0 +1,28 @@
+{% extends "registration/_auth_layout.html" %}
+{% block title %}Sign in — MyShop{% endblock %}
+{% block auth_content %}
+<h1 class="display text-3xl font-bold">Welcome back</h1>
+<p class="text-sm text-slate-500 mt-1">Sign in to continue shopping.</p>
+
+<form method="post" class="auth-form mt-8 space-y-4">
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2 text-sm">{{ form.non_field_errors|join:" " }}</div>
+  {% endif %}
+  {% for field in form %}
+    <label class="block">
+      <span class="text-xs font-medium text-slate-600">{{ field.label }}</span>
+      <div class="mt-1">{{ field }}</div>
+      {% if field.errors %}<p class="text-xs text-rose-600 mt-1">{{ field.errors|join:" " }}</p>{% endif %}
+    </label>
+  {% endfor %}
+  <div class="flex justify-between text-xs">
+    <a href="{% url 'password_reset' %}" class="text-brand-600 hover:underline">Forgot password?</a>
+  </div>
+  <button class="w-full rounded-full bg-ink text-white px-5 py-3 text-sm font-medium hover:bg-slate-800">Sign in</button>
+</form>
+
+<p class="text-sm text-slate-500 mt-6 text-center">
+  New to MyShop? <a href="{% url 'signup' %}" class="text-brand-600 font-medium hover:underline">Create an account</a>
+</p>
+{% endblock %}

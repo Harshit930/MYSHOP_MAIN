@@ -1,0 +1,74 @@
+{% load humanize shop_extras %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MyShop — Modern e-commerce{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fef2f2', 100: '#fee2e2', 200: '#fecaca', 300: '#fca5a5',
+              400: '#f87171', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c',
+              800: '#991b1b', 900: '#7f1d1d',
+            },
+            ink: '#0f172a',
+          },
+          boxShadow: {
+            soft: '0 4px 24px -8px rgba(15,23,42,.12)',
+            ring: '0 0 0 6px rgba(220,38,38,.08)',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background:#fafafa; color:#0f172a; }
+    .display { font-family: 'Playfair Display', serif; }
+    .product-card:hover .product-img { transform: scale(1.06); }
+    .product-img { transition: transform .5s ease; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content:''; position:absolute; left:0; bottom:-4px; height:2px; width:0;
+      background:#dc2626; transition:width .25s ease;
+    }
+    .nav-link:hover::after { width:100%; }
+    .scrollbar-none::-webkit-scrollbar { display:none }
+    .scrollbar-none { -ms-overflow-style:none; scrollbar-width:none }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col">
+  {% include "partials/_announcement.html" %}
+  {% include "partials/_navbar.html" %}
+
+  {% if messages %}
+    <div class="max-w-7xl mx-auto w-full px-4 mt-4 space-y-2">
+      {% for m in messages %}
+        <div class="rounded-xl border px-4 py-3 text-sm
+          {% if m.tags == 'error' %}bg-rose-50 border-rose-200 text-rose-800
+          {% elif m.tags == 'success' %}bg-emerald-50 border-emerald-200 text-emerald-800
+          {% elif m.tags == 'warning' %}bg-amber-50 border-amber-200 text-amber-800
+          {% else %}bg-slate-50 border-slate-200 text-slate-700{% endif %}">
+          {{ m }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="flex-1">{% block content %}{% endblock %}</main>
+
+  {% include "partials/_footer.html" %}
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

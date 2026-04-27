@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="min-h-[80vh] grid lg:grid-cols-2">
+  <div class="hidden lg:flex bg-gradient-to-br from-ink via-slate-900 to-brand-900 text-white p-12 items-center">
+    <div class="max-w-md">
+      <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 text-white font-bold">M</span>
+      <h2 class="display text-4xl mt-6">Welcome to MyShop.</h2>
+      <p class="mt-4 text-white/70 leading-relaxed">A modern shopping experience built for the way you live today — fast, beautiful and always within reach.</p>
+      <ul class="mt-8 space-y-3 text-sm text-white/80">
+        <li class="flex gap-3"><span class="text-brand-400">✓</span> Track every order from one place</li>
+        <li class="flex gap-3"><span class="text-brand-400">✓</span> Save your favourites for later</li>
+        <li class="flex gap-3"><span class="text-brand-400">✓</span> Members-only sales &amp; early access</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flex items-center justify-center p-8">
+    <div class="w-full max-w-md">
+      {% block auth_content %}{% endblock %}
+    </div>
+  </div>
+</section>
+<style>
+  .auth-form input { width:100%; border:1px solid #e2e8f0; border-radius:.75rem; padding:.625rem .875rem; font-size:.875rem; outline:none; }
+  .auth-form input:focus { border-color:#dc2626; box-shadow:0 0 0 4px #fee2e2; }
+  .auth-form .helptext { display:block; font-size:.7rem; color:#64748b; margin-top:.25rem; }
+  .auth-form ul { font-size:.7rem; color:#64748b; margin-top:.25rem; padding-left:1rem; }
+</style>
+{% endblock %}

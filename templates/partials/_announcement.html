@@ -1,0 +1,14 @@
+<div class="bg-ink text-white text-xs sm:text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+    <span class="opacity-80">Free shipping on orders over ₹999 · Easy 7-day returns</span>
+    <div class="hidden sm:flex items-center gap-4 opacity-80">
+      <a href="{% url 'about' %}" class="hover:text-white">Help</a>
+      <a href="{% url 'contact' %}" class="hover:text-white">Track order</a>
+      {% if user.is_authenticated %}
+        <span>Hi, {{ user.username }}</span>
+      {% else %}
+        <a href="{% url 'login' %}" class="hover:text-white">Sign in</a>
+      {% endif %}
+    </div>
+  </div>
+</div>

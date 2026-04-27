@@ -1,0 +1,16 @@
+{% extends "dashboard/_dash_layout.html" %}
+{% block title %}{% if instance %}Edit{% else %}New{% endif %} slider — Dashboard{% endblock %}
+{% block dash_content %}
+<a href="{% url 'dash_sliders' %}" class="text-sm text-slate-500 hover:text-brand-600">← All sliders</a>
+<h1 class="display text-3xl font-bold mt-2">{% if instance %}Edit slider{% else %}New slider{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="dform mt-6 rounded-2xl bg-white border border-slate-100 p-6 space-y-4 max-w-xl">
+  {% csrf_token %}
+  {% for field in form %}
+    <label class="block"><span class="text-xs font-medium text-slate-600">{{ field.label }}</span><div class="mt-1">{{ field }}</div>{% if field.errors %}<p class="text-xs text-rose-600 mt-1">{{ field.errors|join:" " }}</p>{% endif %}</label>
+  {% endfor %}
+  <div class="flex justify-end gap-3 pt-2">
+    <a href="{% url 'dash_sliders' %}" class="rounded-full border border-slate-200 px-5 py-2.5 text-sm hover:bg-slate-50">Cancel</a>
+    <button class="rounded-full bg-brand-600 text-white px-6 py-2.5 text-sm font-medium hover:bg-brand-700">Save</button>
+  </div>
+</form>
+{% endblock %}

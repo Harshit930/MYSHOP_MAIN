@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}Checkout — MyShop{% endblock %}
+
+{% block content %}
+<section class="max-w-6xl mx-auto px-4 pt-10">
+  <h1 class="display text-4xl font-bold">Checkout</h1>
+  <p class="text-sm text-slate-500 mt-1">Almost there — confirm your details to place your order.</p>
+
+  <form method="post" class="mt-8 grid lg:grid-cols-3 gap-10">
+    {% csrf_token %}
+    <div class="lg:col-span-2 rounded-3xl bg-white border border-slate-100 p-6 space-y-5">
+      <h3 class="font-semibold">Shipping details</h3>
+      {% for field in form %}
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">{{ field.label }}</span>
+          <div class="mt-1">{{ field }}</div>
+          {% if field.errors %}<p class="text-xs text-rose-600 mt-1">{{ field.errors|join:" " }}</p>{% endif %}
+        </label>
+      {% endfor %}
+      <style>
+        form input, form textarea, form select { width:100%; border:1px solid #e2e8f0; border-radius:.75rem; padding:.625rem .875rem; font-size:.875rem; outline:none; }
+        form input:focus, form textarea:focus, form select:focus { border-color:#dc2626; box-shadow:0 0 0 4px #fee2e2; }
+      </style>
+    </div>
+
+    <aside class="rounded-3xl bg-white border border-slate-100 p-6 h-fit">
+      <h3 class="font-semibold">Order summary</h3>
+      <ul class="mt-4 space-y-3 text-sm max-h-72 overflow-y-auto pr-1">
+        {% for item in cart %}
+          <li class="flex justify-between gap-4">
+            <span class="text-slate-700 line-clamp-1">{{ item.product.name }} × {{ item.quantity }}</span>
+            <span class="font-medium whitespace-nowrap">{{ item.line_total|inr }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="border-t border-slate-100 mt-4 pt-4 space-y-1 text-sm">
+        <div class="flex justify-between text-slate-600"><span>Subtotal</span><span>{{ cart.total|inr }}</span></div>
+        <div class="flex justify-between text-slate-600"><span>Shipping</span><span class="text-emerald-600">Free</span></div>
+      </div>
+      <div class="border-t border-slate-100 mt-3 pt-3 flex justify-between text-lg font-semibold">
+        <span>Total</span><span>{{ cart.total|inr }}</span>
+      </div>
+      <button class="mt-6 w-full rounded-full bg-brand-600 text-white px-5 py-3 text-sm font-medium hover:bg-brand-700">Place order</button>
+      <p class="text-[11px] text-slate-500 mt-3 text-center">By placing your order you agree to our terms and privacy policy.</p>
+    </aside>
+  </form>
+</section>
+{% endblock %}

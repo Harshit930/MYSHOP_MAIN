@@ -1,0 +1,24 @@
+{% extends "dashboard/_dash_layout.html" %}
+{% block title %}Messages — Dashboard{% endblock %}
+{% block dash_content %}
+{% include "dashboard/_list_header.html" with title="Messages" count=contacts|length %}
+<div class="space-y-3">
+  {% for c in contacts %}
+    <div class="rounded-2xl bg-white border border-slate-100 p-5">
+      <div class="flex justify-between gap-3">
+        <div>
+          <p class="font-medium">{{ c.first_name }} {{ c.last_name }}</p>
+          <p class="text-xs text-slate-500">{{ c.email }} · {{ c.country }} · {{ c.created_at|date:"M j, Y · H:i" }}</p>
+          <p class="mt-2 font-medium">{{ c.subject }}</p>
+          {% if c.message %}<p class="mt-1 text-sm text-slate-600">{{ c.message }}</p>{% endif %}
+        </div>
+        <form action="{% url 'dash_contact_delete' c.id %}" method="post" onsubmit="return confirm('Delete?')">
+          {% csrf_token %}<button class="text-sm text-rose-600 hover:underline">Delete</button>
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    <div class="rounded-2xl border border-dashed border-slate-200 p-10 text-center text-slate-500">No messages yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

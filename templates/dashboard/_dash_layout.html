@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 pt-8 grid lg:grid-cols-[240px_1fr] gap-8">
+  <aside class="lg:sticky lg:top-24 h-fit rounded-3xl bg-white border border-slate-100 p-4">
+    <p class="px-3 pt-2 pb-4 text-xs uppercase tracking-widest text-slate-400">Dashboard</p>
+    <nav class="space-y-1 text-sm">
+      {% with r=request.resolver_match.url_name %}
+      <a href="{% url 'dashboard' %}" class="block rounded-xl px-3 py-2 {% if r == 'dashboard' %}bg-brand-50 text-brand-700 font-medium{% else %}hover:bg-slate-50{% endif %}">Overview</a>
+      <a href="{% url 'dash_products' %}" class="block rounded-xl px-3 py-2 {% if 'product' in r %}bg-brand-50 text-brand-700 font-medium{% else %}hover:bg-slate-50{% endif %}">Products</a>
+      <a href="{% url 'dash_categories' %}" class="block rounded-xl px-3 py-2 {% if 'categor' in r %}bg-brand-50 text-brand-700 font-medium{% else %}hover:bg-slate-50{% endif %}">Categories</a>
+      <a href="{% url 'dash_brands' %}" class="block rounded-xl px-3 py-2 {% if 'brand' in r %}bg-brand-50 text-brand-700 font-medium{% else %}hover:bg-slate-50{% endif %}">Brands</a>
+      <a href="{% url 'dash_sliders' %}" class="block rounded-xl px-3 py-2 {% if 'slider' in r %}bg-brand-50 text-brand-700 font-medium{% else %}hover:bg-slate-50{% endif %}">Sliders</a>
+      <a href="{% url 'dash_orders' %}" class="block rounded-xl px-3 py-2 {% if 'order' in r %}bg-brand-50 text-brand-700 font-medium{% else %}hover:bg-slate-50{% endif %}">Orders</a>
+      <a href="{% url 'dash_contacts' %}" class="block rounded-xl px-3 py-2 {% if 'contact' in r %}bg-brand-50 text-brand-700 font-medium{% else %}hover:bg-slate-50{% endif %}">Messages</a>
+      <a href="{% url 'dash_users' %}" class="block rounded-xl px-3 py-2 {% if 'user' in r %}bg-brand-50 text-brand-700 font-medium{% else %}hover:bg-slate-50{% endif %}">Users</a>
+      {% endwith %}
+      <div class="pt-4 mt-4 border-t border-slate-100">
+        <a href="/admin/" class="block rounded-xl px-3 py-2 text-slate-500 hover:bg-slate-50 text-xs">Django admin →</a>
+      </div>
+    </nav>
+  </aside>
+
+  <section>{% block dash_content %}{% endblock %}</section>
+</div>
+<style>
+  .dform input, .dform textarea, .dform select { width:100%; border:1px solid #e2e8f0; border-radius:.75rem; padding:.55rem .875rem; font-size:.875rem; outline:none; }
+  .dform input:focus, .dform textarea:focus, .dform select:focus { border-color:#dc2626; box-shadow:0 0 0 4px #fee2e2; }
+  .dform input[type=checkbox] { width:auto; }
+</style>
+{% endblock %}

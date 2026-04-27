@@ -1,0 +1,26 @@
+{% load shop_extras %}
+<a href="{{ product.get_absolute_url }}" class="product-card group relative block rounded-2xl bg-white shadow-soft overflow-hidden border border-slate-100 hover:shadow-lg transition">
+  <div class="aspect-[4/5] overflow-hidden bg-slate-100">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img h-full w-full object-cover">
+    {% else %}
+      <div class="product-img h-full w-full flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400 text-5xl display">{{ product.name|slice:":1" }}</div>
+    {% endif %}
+    {% if product.discount_percent %}
+      <span class="absolute top-3 left-3 rounded-full bg-brand-600 text-white text-[11px] font-semibold px-2.5 py-1">-{{ product.discount_percent }}%</span>
+    {% endif %}
+    {% if not product.in_stock %}
+      <span class="absolute top-3 right-3 rounded-full bg-slate-900/80 text-white text-[11px] font-semibold px-2.5 py-1">Sold out</span>
+    {% endif %}
+  </div>
+  <div class="p-4">
+    <p class="text-[11px] uppercase tracking-wider text-slate-500">{{ product.brand.name|default:"MyShop" }}</p>
+    <h3 class="mt-1 text-sm font-medium text-ink line-clamp-1 group-hover:text-brand-600">{{ product.name }}</h3>
+    <div class="mt-2 flex items-baseline gap-2">
+      <span class="text-base font-semibold">{{ product.final_price|inr }}</span>
+      {% if product.discount_percent %}
+        <span class="text-xs text-slate-400 line-through">{{ product.price|inr }}</span>
+      {% endif %}
+    </div>
+  </div>
+</a>

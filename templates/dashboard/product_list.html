@@ -1,0 +1,38 @@
+{% extends "dashboard/_dash_layout.html" %}
+{% load shop_extras %}
+{% block title %}Products — Dashboard{% endblock %}
+{% block dash_content %}
+{% include "dashboard/_list_header.html" with title="Products" new_url="/dashboard/products/new/" count=products|length %}
+<div class="rounded-2xl bg-white border border-slate-100 overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+      <tr><th class="text-left p-4">Product</th><th class="text-left p-4">Category</th><th class="text-left p-4">Price</th><th class="text-left p-4">Stock</th><th class="text-right p-4">Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+        <tr class="border-t border-slate-100">
+          <td class="p-4">
+            <div class="flex items-center gap-3">
+              <div class="h-10 w-10 rounded-lg bg-slate-100 overflow-hidden flex-shrink-0">
+                {% if p.image %}<img src="{{ p.image.url }}" class="h-full w-full object-cover">{% endif %}
+              </div>
+              <div><p class="font-medium">{{ p.name }}</p><p class="text-xs text-slate-500">{{ p.brand.name|default:"—" }}</p></div>
+            </div>
+          </td>
+          <td class="p-4 text-slate-600">{{ p.category.name|default:"—" }}</td>
+          <td class="p-4 font-medium">{{ p.final_price|inr }}{% if p.discount_percent %}<span class="text-xs text-emerald-600 ml-1">-{{ p.discount_percent }}%</span>{% endif %}</td>
+          <td class="p-4">{% if p.in_stock %}<span class="text-emerald-700">{{ p.stock }}</span>{% else %}<span class="text-rose-600">0</span>{% endif %}</td>
+          <td class="p-4 text-right">
+            <a href="{% url 'dash_product_edit' p.id %}" class="text-sm text-brand-600 hover:underline">Edit</a>
+            <form action="{% url 'dash_product_delete' p.id %}" method="post" class="inline ml-3" onsubmit="return confirm('Delete this product?')">
+              {% csrf_token %}<button class="text-sm text-rose-600 hover:underline">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="p-10 text-center text-slate-500">No products yet — <a href="/dashboard/products/new/" class="text-brand-600 hover:underline">add your first one</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

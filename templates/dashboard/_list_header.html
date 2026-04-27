@@ -1,0 +1,10 @@
+{# expects: title, new_url, count #}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div>
+    <h1 class="display text-3xl font-bold">{{ title }}</h1>
+    <p class="text-sm text-slate-500 mt-1">{{ count }} item{{ count|pluralize }}</p>
+  </div>
+  {% if new_url %}
+    <a href="{{ new_url }}" class="rounded-full bg-ink text-white px-5 py-2.5 text-sm font-medium hover:bg-slate-800">+ New</a>
+  {% endif %}
+</div>

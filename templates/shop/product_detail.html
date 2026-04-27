@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}{{ product.name }} — MyShop{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 pt-8">
+  <nav class="text-xs text-slate-500 flex gap-2 items-center">
+    <a href="{% url 'home' %}" class="hover:text-brand-600">Home</a>
+    <span>/</span>
+    {% if product.category %}<a href="{{ product.category.get_absolute_url }}" class="hover:text-brand-600">{{ product.category.name }}</a><span>/</span>{% endif %}
+    <span class="text-slate-700">{{ product.name }}</span>
+  </nav>
+
+  <div class="mt-6 grid md:grid-cols-2 gap-10">
+    <div class="rounded-3xl overflow-hidden bg-slate-100 aspect-square">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="h-full w-full object-cover">
+      {% else %}
+        <div class="h-full w-full flex items-center justify-center display text-9xl text-slate-300">{{ product.name|slice:":1" }}</div>
+      {% endif %}
+    </div>
+
+    <div>
+      {% if product.brand %}<p class="text-xs uppercase tracking-widest text-slate-500">{{ product.brand.name }}</p>{% endif %}
+      <h1 class="display text-4xl font-bold mt-1">{{ product.name }}</h1>
+
+      <div class="mt-5 flex items-baseline gap-3">
+        <span class="text-3xl font-semibold">{{ product.final_price|inr }}</span>
+        {% if product.discount_percent %}
+          <span class="text-base text-slate-400 line-through">{{ product.price|inr }}</span>
+          <span class="text-sm font-medium text-emerald-600">Save {{ product.discount_percent }}%</span>
+        {% endif %}
+      </div>
+
+      <p class="mt-4 text-sm {% if product.in_stock %}text-emerald-700{% else %}text-rose-600{% endif %}">
+        {% if product.in_stock %}In stock — usually ships in 24h{% else %}Currently out of stock{% endif %}
+      </p>
+
+      <p class="mt-6 text-slate-600 leading-relaxed">{{ product.description|default:"A quality pick from our curated catalog." }}</p>
+
+      {% if product.in_stock %}
+      <form method="post" action="{% url 'cart_add' product.id %}" class="mt-8 flex items-center gap-3">
+        {% csrf_token %}
+        <div class="inline-flex items-center rounded-full border border-slate-200">
+          <button type="button" onclick="qChange(-1)" class="px-4 py-2 text-lg">−</button>
+          <input id="qty" name="quantity" type="number" min="1" max="{{ product.stock }}" value="1" class="w-14 text-center bg-transparent outline-none">
+          <button type="button" onclick="qChange(1)" class="px-4 py-2 text-lg">+</button>
+        </div>
+        <button class="flex-1 max-w-xs rounded-full bg-ink text-white px-6 py-3 text-sm font-medium hover:bg-slate-800">Add to cart</button>
+      </form>
+      {% endif %}
+
+      <div class="mt-8 grid grid-cols-3 gap-3 text-xs text-slate-600">
+        <div class="rounded-2xl border border-slate-200 p-4">
+          <p class="font-semibold">Free shipping</p><p class="mt-1 text-slate-500">Over ₹999</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-4">
+          <p class="font-semibold">7-day returns</p><p class="mt-1 text-slate-500">No questions asked</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-4">
+          <p class="font-semibold">Secure checkout</p><p class="mt-1 text-slate-500">SSL protected</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if related %}
+  <section class="mt-20">
+    <h2 class="display text-2xl font-bold">You might also like</h2>
+    <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-5">
+      {% for p in related %}{% include "partials/_product_card.html" with product=p %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</section>
+
+<script>
+  function qChange(d){
+    const q = document.getElementById('qty');
+    const v = Math.max(1, Math.min({{ product.stock|default:1 }}, parseInt(q.value || '1') + d));
+    q.value = v;
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load shop_extras %}
+{% block title %}MyShop — Discover, shop, delivered{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="relative overflow-hidden bg-gradient-to-br from-rose-50 via-white to-amber-50">
+  <div class="max-w-7xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> New season · 2026 collection
+      </span>
+      <h1 class="mt-5 display text-5xl md:text-6xl font-bold leading-tight tracking-tight">
+        Modern shopping, <span class="text-brand-600">simply done.</span>
+      </h1>
+      <p class="mt-5 text-slate-600 max-w-md">
+        Curated electronics, fashion, grocery and home essentials from the brands you trust — delivered fast, returned easy.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="{% url 'product_list' %}" class="rounded-full bg-ink text-white px-6 py-3 text-sm font-medium hover:bg-slate-800">Shop the collection →</a>
+        <a href="{% url 'about' %}" class="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-medium hover:border-slate-300">Our story</a>
+      </div>
+      <div class="mt-10 flex items-center gap-6 text-xs text-slate-500">
+        <div class="flex items-center gap-2"><span class="text-lg">🚚</span> Free shipping over ₹999</div>
+        <div class="flex items-center gap-2"><span class="text-lg">↩</span> 7-day returns</div>
+        <div class="flex items-center gap-2"><span class="text-lg">🔒</span> Secure checkout</div>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="absolute -top-8 -left-8 h-72 w-72 rounded-full bg-brand-200/60 blur-3xl"></div>
+      <div class="absolute -bottom-8 -right-8 h-80 w-80 rounded-full bg-amber-200/60 blur-3xl"></div>
+      <div class="relative grid grid-cols-2 gap-4">
+        {% for p in featured|slice:":4" %}
+          <div class="rounded-3xl bg-white shadow-soft overflow-hidden {% cycle 'translate-y-4' '-translate-y-2' 'translate-y-2' '-translate-y-4' %}">
+            <div class="aspect-square bg-slate-100">
+              {% if p.image %}<img src="{{ p.image.url }}" class="h-full w-full object-cover">
+              {% else %}<div class="h-full w-full flex items-center justify-center display text-6xl text-slate-300">{{ p.name|slice:":1" }}</div>{% endif %}
+            </div>
+            <div class="p-3">
+              <p class="text-xs text-slate-500 truncate">{{ p.brand.name|default:"MyShop" }}</p>
+              <p class="text-sm font-medium truncate">{{ p.name }}</p>
+              <p class="text-sm font-semibold mt-1">{{ p.final_price|inr }}</p>
+            </div>
+          </div>
+        {% empty %}
+          <div class="col-span-2 rounded-3xl bg-white shadow-soft p-10 text-center text-slate-500">Featured products will appear here.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+{% if categories %}
+<section class="max-w-7xl mx-auto px-4 mt-16">
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <h2 class="display text-3xl font-bold">Shop by category</h2>
+      <p class="text-sm text-slate-500 mt-1">Pick a department and start exploring.</p>
+    </div>
+    <a href="{% url 'product_list' %}" class="text-sm text-brand-600 hover:underline">View all →</a>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+    {% for c in categories %}
+      <a href="{{ c.get_absolute_url }}" class="group rounded-2xl bg-white border border-slate-100 hover:border-brand-200 hover:shadow-soft transition p-4 text-center">
+        <div class="mx-auto h-20 w-20 rounded-2xl bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center overflow-hidden">
+          {% if c.image %}<img src="{{ c.image.url }}" class="h-full w-full object-cover">
+          {% else %}<span class="display text-3xl text-brand-600">{{ c.name|slice:":1" }}</span>{% endif %}
+        </div>
+        <p class="mt-3 text-sm font-medium group-hover:text-brand-600">{{ c.name }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Featured -->
+{% if featured %}
+<section class="max-w-7xl mx-auto px-4 mt-16">
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <h2 class="display text-3xl font-bold">Featured picks</h2>
+      <p class="text-sm text-slate-500 mt-1">Hand-selected by our team this week.</p>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    {% for p in featured %}{% include "partials/_product_card.html" with product=p %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Promo strip -->
+<section class="max-w-7xl mx-auto px-4 mt-16">
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="rounded-3xl bg-gradient-to-br from-ink to-slate-800 text-white p-8 md:p-10 overflow-hidden relative">
+      <p class="text-xs uppercase tracking-widest text-amber-300">Tech week</p>
+      <h3 class="display text-3xl mt-2">Up to 40% off electronics</h3>
+      <p class="mt-2 text-sm text-white/70 max-w-sm">Headphones, smart TVs, laptops and more — refresh your setup.</p>
+      <a href="{% url 'product_list' %}" class="inline-block mt-5 rounded-full bg-white text-ink px-5 py-2 text-sm font-medium hover:bg-amber-200">Shop tech</a>
+      <div class="absolute -right-10 -bottom-10 h-48 w-48 rounded-full bg-white/5"></div>
+    </div>
+    <div class="rounded-3xl bg-gradient-to-br from-brand-600 to-rose-500 text-white p-8 md:p-10 overflow-hidden relative">
+      <p class="text-xs uppercase tracking-widest text-white/80">Wardrobe edit</p>
+      <h3 class="display text-3xl mt-2">Fashion that fits your day</h3>
+      <p class="mt-2 text-sm text-white/80 max-w-sm">From everyday basics to special occasions — find your look.</p>
+      <a href="{% url 'product_list' %}" class="inline-block mt-5 rounded-full bg-white text-brand-700 px-5 py-2 text-sm font-medium hover:bg-rose-100">Shop fashion</a>
+      <div class="absolute -right-10 -bottom-10 h-48 w-48 rounded-full bg-white/10"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest -->
+{% if latest %}
+<section class="max-w-7xl mx-auto px-4 mt-16">
+  <div class="flex items-end justify-between mb-6">
+    <h2 class="display text-3xl font-bold">Just landed</h2>
+    <a href="{% url 'product_list' %}" class="text-sm text-brand-600 hover:underline">Browse all →</a>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    {% for p in latest %}{% include "partials/_product_card.html" with product=p %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Brands -->
+{% if brands %}
+<section class="max-w-7xl mx-auto px-4 mt-16">
+  <h2 class="display text-3xl font-bold text-center">Brands you love</h2>
+  <div class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-6 opacity-80">
+    {% for b in brands %}
+      <a href="{% url 'brand_detail' b.slug %}" class="text-lg font-semibold text-slate-500 hover:text-brand-600">{{ b.name }}</a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

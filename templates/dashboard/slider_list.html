@@ -1,0 +1,25 @@
+{% extends "dashboard/_dash_layout.html" %}
+{% block title %}Sliders — Dashboard{% endblock %}
+{% block dash_content %}
+{% include "dashboard/_list_header.html" with title="Sliders" new_url="/dashboard/sliders/new/" count=sliders|length %}
+<div class="space-y-3">
+  {% for s in sliders %}
+    <div class="rounded-2xl bg-white border border-slate-100 p-4 flex items-center gap-4">
+      <div class="h-16 w-28 rounded-lg bg-slate-100 overflow-hidden flex-shrink-0">
+        {% if s.image %}<img src="{{ s.image.url }}" class="h-full w-full object-cover">{% endif %}
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="font-medium">{{ s.title }}</p>
+        <p class="text-xs text-slate-500 line-clamp-1">{{ s.subtitle }}</p>
+      </div>
+      <span class="text-xs px-2 py-1 rounded-full {% if s.is_active %}bg-emerald-50 text-emerald-700{% else %}bg-slate-100 text-slate-500{% endif %}">{% if s.is_active %}Active{% else %}Hidden{% endif %}</span>
+      <a href="{% url 'dash_slider_edit' s.id %}" class="text-sm text-brand-600 hover:underline">Edit</a>
+      <form action="{% url 'dash_slider_delete' s.id %}" method="post" onsubmit="return confirm('Delete?')">
+        {% csrf_token %}<button class="text-sm text-rose-600 hover:underline">Delete</button>
+      </form>
+    </div>
+  {% empty %}
+    <div class="rounded-2xl border border-dashed border-slate-200 p-10 text-center text-slate-500">No sliders yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}
